@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính chỉ số cân nặng chiều cao BMI</title>
+</head>
+<body>
+<h1>Tính chỉ số BMI của cơ thể</h1>
+<p>Nhập chiều cao của bạn:</p>
+<input type="number" id="met">
+<p>Nhập cân nặng của bạn: </p>
+<input type="number" id="kg"> <br> <br>
+<button onclick="bmi()">Tính BMI</button>
+<p>Chỉ số BMI của bạn là:</p>
+<p id="chiso"></p>
+
+<script>
+    function bmi() {
+        let met = document.getElementById('met').value;
+        let kg = document.getElementById('kg').value;
+        let chiso = kg / (met ^ 2);
+        if (chiso < 18.5) {
+            document.getElementById('chiso').innerText = chiso + "\n Đánh giá: Underweight";
+        } else if (chiso < 25.0) {
+            document.getElementById('chiso').innerText = chiso + "\n Đánh giá: Normal";
+        } else if (chiso < 30.0) {
+            document.getElementById('chiso').innerText = chiso + "\n Đánh giá: Overweight";
+        } else {
+            document.getElementById('chiso').innerText = chiso + "\n Đánh giá: Obese";
+        }
+    }
+</script>
+</body>
+</html>
